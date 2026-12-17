@@ -13,6 +13,12 @@ precio = float(input("Precio de venta: $"))
 costo = float(input("Precio de compra: $"))
 cantidad = int(input("Cantidad de productos: "))
 
+#Validadión de datos
+
+if precio < 0 or costo < 0 or cantidad < 0:
+    print("Error: No se permiten valores negativos")
+    raise SystemExit
+
 if cantidad > 0:
     disponible = True
 else:
@@ -24,6 +30,10 @@ if aplicar_descuento == "si":
     descuento = float(input("Porcentaje de descuento: ")) / 100
 else:
     descuento = 0
+
+if descuento < 0 or descuento > 1:
+    print("Error: El descunto debe estar entre 0 y 100%")
+    raise SystemExit
 
 #operaciones aritmeticas
 total = precio*cantidad
@@ -60,12 +70,19 @@ print(f"Ingresos totales con descuento: ${total_con_descuento:.2f}")
 print(f"Ganacia total con descuento: ${ganancia_total_descuento:.2f}")
 
 #Alerta de inventario
-if cantidad < 5:
-    print("Alerta: Inventario bajo")
+if cantidad == 0:
+    print("Estado del inventario: Agotado")
+elif cantidad < 5:
+    print("Estado del inventario: Bajo")
+elif cantidad <= 15:
+    print("Estado del inventario: Suficiente")
 else:
-    print("Nivel de inventario: Suficiente")
+    print("Estado del inventario: Abundante")
 
-if ganancia_unitaria >= 0:
-    print("Estado financiero: Sin pérdida por producto")
+#Clasificación de ganancias
+if ganancia_unitaria > 0:
+    print("Estado financiero: Existe una ganancia")
+elif ganancia_unitaria == 0:
+    print("Estado financiero: No hay ganancia ni pérdida")
 else:
-    print("Advertencia: Estás vendiendo por debajo del costo")
+    print("Estado financiero: Existe una pérdida ")
